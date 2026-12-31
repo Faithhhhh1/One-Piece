@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Luckiest+Guy&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
   html,body { height:100%; background:#04060c; overflow:hidden; }
   .hero { position:relative; width:100vw; height:100vh; overflow:hidden; cursor:none; }
   .hero::before {
@@ -228,9 +228,24 @@
     requestAnimationFrame(draw);
   }
 
-  let loaded=0;
-  const onLoad=function(){ if(++loaded===2) draw(); };
-  bottom.onload=onLoad; top.onload=onLoad;
+ let loaded = 0;
+  let started = false;
+  function onLoad() {
+    if (!started && ++loaded === 2) {
+      started = true;
+      draw();
+    }
+  }
+  bottom.onload = onLoad;
+  top.onload = onLoad;
+  bottom.onerror = function() { console.error('Failed to load ./bottom.jpg'); };
+  top.onerror = function() { console.error('Failed to load ./top.jpg'); };
+
+  bottom.src = './bottom.jpg';
+  top.src = './top.jpg';
+
+  if (bottom.complete && bottom.naturalWidth > 0) onLoad();
+  if (top.complete && top.naturalWidth > 0) onLoad();
 })();
 </script>
 </body>
